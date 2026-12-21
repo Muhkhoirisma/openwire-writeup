@@ -22,4 +22,4 @@ level: critical
 tags:
   - attack.initial_access
   - attack.t1190
-  - cve.2023.46604
+  - cve.2023.46604 
