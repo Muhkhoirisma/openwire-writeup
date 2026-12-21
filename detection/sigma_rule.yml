@@ -1,0 +1,25 @@
+title: Apache ActiveMQ OpenWire Exploit Attempt (CVE-2023-46604)
+id: 8f3c2a1e-4b7d-4f9a-9c1e-2d6f7a8b9c0d
+status: experimental
+description: Detects OpenWire ExceptionResponse containing Spring ClassPathXmlApplicationContext or external XML URL, indicative of CVE-2023-46604 exploitation.
+author: Muhkhoirisma
+date: 2026-12-21
+references:
+  - https://nvd.nist.gov/vuln/detail/CVE-2023-46604
+  - https://activemq.apache.org/security-advisories.data/CVE-2023-46604-announcement.txt
+logsource:
+  category: webserver
+  product: activemq
+detection:
+  selection_class:
+    c-uri|contains: 'ClassPathXmlApplicationContext'
+  selection_xml_url:
+    c-uri|contains: 'invoice.xml'
+  condition: selection_class or selection_xml_url
+falsepositives:
+  - Legitimate Spring XML loading over OpenWire (unlikely)
+level: critical
+tags:
+  - attack.initial_access
+  - attack.t1190
+  - cve.2023.46604
