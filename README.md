@@ -43,4 +43,8 @@ Penyerang mengeksploitasi Apache ActiveMQ pada port OpenWire `61616/tcp` dengan 
 - CVE-2023-46604: Apache ActiveMQ OpenWire Deserialization RCE
 - MITRE ATT&CK: T1190 (Exploit Public-Facing Application), T1059 (Command and Scripting Interpreter)
 
+## Detection
+
+Aturan Sigma tersedia di `detection/sigma_rule.yml`. Aturan ini mendeteksi kemunculan `ClassPathXmlApplicationContext` atau `invoice.xml` pada lalu lintas OpenWire/webserver yang mengindikasikan exploit CVE-2023-46604.
+
 > Disclaimer: This write-up is for educational/blue team purposes only. Do not use for illegal activities.
