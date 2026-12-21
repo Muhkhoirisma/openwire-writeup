@@ -1,0 +1,14 @@
+type,value,context
+ipv4,146.190.21.92,C2 XML host
+ipv4,128.199.52.72,C2 payload host
+ipv4,134.209.197.3,Victim ActiveMQ
+port,61616/tcp,OpenWire exploit
+url,http://146.190.21.92:8000/invoice.xml,Exploit XML
+url,http://128.199.52.72/docker,Payload download
+file,/tmp/docker,Reverse shell
+user-agent,Java/11.0.21,XML request by JVM
+user-agent,curl/7.68.0,Payload download
+class,java.lang.ProcessBuilder,Command execution
+class,org.springframework.context.support.ClassPathXmlApplicationContext,XML loader
+cve,CVE-2023-46604,ActiveMQ RCE
+method,BaseDataStreamMarshaller.createThrowable,Vulnerable sink
